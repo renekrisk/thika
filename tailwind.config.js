@@ -13,8 +13,8 @@ export default {
                 zemoYellow: "#FACC15",
             },
             fontFamily: {
-                sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                heading: ['"Outfit"', 'sans-serif'],
+                sans: ['"Inter"', 'sans-serif'],
+                heading: ['"Space Grotesk"', 'sans-serif'],
             },
             animation: {
                 'fade-in': 'fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',

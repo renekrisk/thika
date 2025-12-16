@@ -34,14 +34,14 @@ export default function Certification() {
                             <span className="text-gray-400">Local Preparation.</span>
                         </h2>
                         <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                            We focus on one thing: getting you ready for the industry. Our curriculum is strictly aligned with global standards from Microsoft, Cisco, and CompTIA.
+                            We train you to the international standard. Our curriculum is aligned with global certifications from Microsoft, Cisco, and CompTIA to ensure you can compete anywhere.
                         </p>
 
                         <div className="space-y-6 mb-10">
                             {[
-                                "Proctored Online Exam Environment",
-                                "Official Industry-Recognized Certificates",
-                                "Free Retake Preparation Support"
+                                "Comprehensive Exam Preparation",
+                                "Industry-Recognized Curriculum",
+                                "Practical Hands-on Labs"
                             ].map((item, idx) => (
                                 <div key={idx} className="flex items-center gap-4 group">
                                     <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-[var(--color-blue)] group-hover:bg-[var(--color-blue)] group-hover:text-white transition-colors">
@@ -52,8 +52,8 @@ export default function Certification() {
                             ))}
                         </div>
 
-                        <a href="#register" className="inline-flex items-center text-lg font-medium text-[var(--primary)] hover:text-blue-700 transition-colors">
-                            View Exam Schedule <ArrowRight className="ml-2 size-5" />
+                        <a href="/apply" className="inline-flex items-center text-lg font-medium text-[var(--primary)] hover:text-blue-700 transition-colors">
+                            Join Next Cohort <ArrowRight className="ml-2 size-5" />
                         </a>
                     </div>
                 </div>

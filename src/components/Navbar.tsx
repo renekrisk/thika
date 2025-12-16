@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
+
 export default function Navbar() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -23,30 +24,25 @@ export default function Navbar() {
         `}>
 
                     {/* Logo */}
-                    <a href="#" className="flex items-center gap-2 group">
-                        <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-bold font-heading">T.</div>
+                    {/* Logo */}
+                    <a href="/" className="flex items-center gap-2 group">
                         <span className="font-heading font-bold text-lg tracking-tight text-gray-900 group-hover:opacity-70 transition-opacity">
-                            THIKA
+                            THIKA IT CENTRE
                         </span>
                     </a>
 
                     {/* Desktop Links - Centered */}
                     <div className="hidden md:flex items-center gap-1">
-                        {['Programs', 'Admissions', 'Portal', 'About'].map((item) => (
-                            <a
-                                key={item}
-                                href={`#${item.toLowerCase()}`}
-                                className="px-5 py-2 text-sm font-medium text-gray-600 hover:text-black hover:bg-gray-100/50 rounded-full transition-all"
-                            >
-                                {item}
-                            </a>
-                        ))}
+                        <a href="/#about" className="px-5 py-2 text-sm font-medium text-gray-600 hover:text-black hover:bg-gray-100/50 rounded-full transition-all">About</a>
+                        <a href="/#programs" className="px-5 py-2 text-sm font-medium text-gray-600 hover:text-black hover:bg-gray-100/50 rounded-full transition-all">Programs</a>
+                        <a href="/admissions" className="px-5 py-2 text-sm font-medium text-gray-600 hover:text-black hover:bg-gray-100/50 rounded-full transition-all">Admissions</a>
+                        <a href="/portal" className="px-5 py-2 text-sm font-medium text-gray-600 hover:text-black hover:bg-gray-100/50 rounded-full transition-all">Portal</a>
                     </div>
 
                     {/* CTA Button */}
                     <div className="flex items-center gap-2">
                         <a
-                            href="#register"
+                            href="/apply"
                             className="hidden md:flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:scale-105 hover:shadow-lg transition-all duration-300"
                         >
                             Apply Now <ArrowUpRight size={14} className="text-gray-400" />
@@ -80,7 +76,7 @@ export default function Navbar() {
                         ))}
                     </div>
                     <div className="mt-12">
-                        <a href="#register" className="btn btn-primary w-full py-4 text-lg rounded-xl" onClick={() => setMobileMenuOpen(false)}>
+                        <a href="/apply" className="btn btn-primary w-full py-4 text-lg rounded-xl" onClick={() => setMobileMenuOpen(false)}>
                             Start Application
                         </a>
                     </div>

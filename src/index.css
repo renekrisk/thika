@@ -1,5 +1,5 @@
-/* Fonts: Outfit (Headings) & Plus Jakarta Sans (Body) */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+/* Fonts: Space Grotesk (Headings) & Inter (Body) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,8 +7,8 @@
 
 :root {
   /* Premium Palette */
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
   --color-cyan: #00BCD4;
   --color-blue: #0277BD;
   --color-dark: #111827;
@@ -74,5 +74,10 @@
 
   .glass {
     @apply bg-white/80 backdrop-blur-md border-b border-white/20;
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(#9ca3af 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
   }
 }

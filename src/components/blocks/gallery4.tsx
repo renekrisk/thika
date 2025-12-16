@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "../ui/button";
@@ -17,71 +17,102 @@ export interface Gallery4Item {
     description: string;
     href: string;
     image: string;
+    details: {
+        salary: string;
+        growth: string;
+        skills: string[];
+        dayInLife: string;
+    };
 }
 
-export interface Gallery4Props {
-    title?: string;
-    description?: string;
-    items?: Gallery4Item[];
-}
-
-const data = [
+const data: Gallery4Item[] = [
     {
-        id: "story-1",
-        title: "Mercy K. - Junior Developer at Fintech Co.",
+        id: "role-1",
+        title: "Full Stack Developer",
         description:
-            "From zero coding knowledge to a full-time role in just 4 months. Mercy mastered React and Node.js through our intensive bootcamp.",
+            "Build the future of the web. Master both frontend and backend technologies to create complete digital solutions.",
         href: "#",
         image:
-            "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1080&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop",
+        details: {
+            salary: "KES 120,000 - 350,000 / month",
+            growth: "High (22% annual growth)",
+            skills: ["React/Next.js", "Node.js", "PostgreSQL", "System Architecture"],
+            dayInLife: "Design user-facing features, optimize database queries, and deploy scalable applications to the cloud.",
+        }
     },
     {
-        id: "story-2",
-        title: "John O. - Cyber Defense Analyst",
+        id: "role-2",
+        title: "Cyber Security Analyst",
         description:
-            "John transitioned from a sales role to cybersecurity. He passed his CompTIA Security+ exam on the first try after our guided prep.",
+            "Protect critical infrastructure. Learn to detect threats, mitigate attacks, and secure enterprise networks.",
         href: "#",
         image:
-            "https://images.unsplash.com/photo-1556155092-490a1ba16284?q=80&w=1080&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
+        details: {
+            salary: "KES 150,000 - 450,000 / month",
+            growth: "Very High (32% annual growth)",
+            skills: ["Network Security", "Ethical Hacking", "Incident Response", "Compliance"],
+            dayInLife: "Monitor network traffic for anomalies, perform penetration testing to find vulnerabilities, and lead security audits.",
+        }
     },
     {
-        id: "story-3",
-        title: "Sarah W. - Network Administrator",
+        id: "role-3",
+        title: "Data Scientist",
         description:
-            "Managing enterprise networks for a logistics giant. Sarah credits her practical CCNA training labs for giving her the confidence to lead.",
+            "Turn data into insight. Use Python, SQL, and Machine Learning to drive business decisions.",
         href: "#",
         image:
-            "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1080&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+        details: {
+            salary: "KES 180,000 - 500,000 / month",
+            growth: "Explosive (AI Driven)",
+            skills: ["Python", "Machine Learning", "Data Visualization", "Statistical Analysis"],
+            dayInLife: "Build predictive models, clean complex datasets, and present data-driven strategic recommendations to stakeholders.",
+        }
     },
     {
-        id: "story-4",
-        title: "David M. - Freelance Web Designer",
+        id: "role-4",
+        title: "Network Engineer",
         description:
-            "David built a thriving freelance business while studying. His portfolio now includes international clients from the UK and US.",
+            "Connect the world. Design, implement, and manage complex network systems with Cisco certification.",
         href: "#",
         image:
-            "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=1080&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
+        details: {
+            salary: "KES 100,000 - 250,000 / month",
+            growth: "Stable",
+            skills: ["CCNA/CCNP", "Network Topology", "Hardware Configuration", "Troubleshooting"],
+            dayInLife: "Configure routers and switches, monitor network performance, and ensure 99.9% uptime for critical business systems.",
+        }
     },
     {
-        id: "story-5",
-        title: "Tech Upgrade - Small Business Support",
+        id: "role-5",
+        title: "Cloud Architect",
         description:
-            "A case study on how our IT Support graduates helped local businesses modernize their POS systems and network infrastructure.",
+            "Design scalable infrastructure on AWS and Azure. The most in-demand skill in the modern tech ecosystem.",
         href: "#",
         image:
-            "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1080&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
+        details: {
+            salary: "KES 200,000 - 600,000 / month",
+            growth: "High",
+            skills: ["AWS/Azure", "Docker/Kubernetes", "DevOps", "Cost Optimization"],
+            dayInLife: "Design cloud-native architectures, automate deployment pipelines, and migrate legacy systems to the cloud.",
+        }
     },
 ];
 
 const Gallery4 = ({
-    title = "Student Success Stories",
-    description = "Real people, real careers. See how THIKA IT Center has transformed lives through practical skills and industry-recognized certifications.",
+    title = "Explore Career Paths",
+    description = "Our curriculum is designed to launch you directly into these high-growth roles.",
     items = data,
-}: Gallery4Props) => {
+}: { title?: string, description?: string, items?: Gallery4Item[] }) => {
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [canScrollPrev, setCanScrollPrev] = useState(false);
     const [canScrollNext, setCanScrollNext] = useState(false);
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [selectedRole, setSelectedRole] = useState<Gallery4Item | null>(null);
 
     useEffect(() => {
         if (!carouselApi) {
@@ -100,7 +131,7 @@ const Gallery4 = ({
     }, [carouselApi]);
 
     return (
-        <section className="py-32 bg-gray-50">
+        <section className="py-32 bg-gray-50 relative" id="careers">
             <div className="container mx-auto px-6">
                 <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">
                     <div className="flex flex-col gap-4">
@@ -135,6 +166,7 @@ const Gallery4 = ({
                     </div>
                 </div>
             </div>
+
             <div className="w-full">
                 <Carousel
                     setApi={setCarouselApi}
@@ -152,7 +184,10 @@ const Gallery4 = ({
                                 key={item.id}
                                 className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
                             >
-                                <div className="group rounded-xl cursor-pointer">
+                                <div
+                                    className="group rounded-xl cursor-pointer"
+                                    onClick={() => setSelectedRole(item)}
+                                >
                                     <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl md:aspect-[5/4] lg:aspect-[16/9] shadow-md transition-shadow hover:shadow-xl">
                                         <img
                                             src={item.image}
@@ -168,7 +203,7 @@ const Gallery4 = ({
                                                 {item.description}
                                             </div>
                                             <div className="flex items-center text-sm font-medium text-[var(--color-cyan)]">
-                                                Read Story{" "}
+                                                Explore Role{" "}
                                                 <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                                             </div>
                                         </div>
@@ -178,6 +213,8 @@ const Gallery4 = ({
                         ))}
                     </CarouselContent>
                 </Carousel>
+
+                {/* Dots Navigation */}
                 <div className="mt-8 flex justify-center gap-2">
                     {items.map((_, index) => (
                         <button
@@ -190,6 +227,77 @@ const Gallery4 = ({
                     ))}
                 </div>
             </div>
+
+            {/* Role Details Modal */}
+            {selectedRole && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setSelectedRole(null)}>
+                    <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative shadow-2xl animate-fade-in-up" onClick={(e) => e.stopPropagation()}>
+
+                        {/* Modal Header Image */}
+                        <div className="relative h-48 w-full">
+                            <img src={selectedRole.image} className="w-full h-full object-cover" alt={selectedRole.title} />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                            <button
+                                onClick={() => setSelectedRole(null)}
+                                className="absolute top-4 right-4 bg-white/20 hover:bg-white/40 p-2 rounded-full text-white transition-colors"
+                            >
+                                <X size={20} />
+                            </button>
+                            <h3 className="absolute bottom-6 left-6 text-3xl font-heading font-bold text-white shadow-sm">
+                                {selectedRole.title}
+                            </h3>
+                        </div>
+
+                        {/* Modal Content */}
+                        <div className="p-8 space-y-8">
+
+                            <div>
+                                <p className="text-lg text-gray-600 leading-relaxed font-medium">
+                                    {selectedRole.description}
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                                    <h4 className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Estimated Salary</h4>
+                                    <p className="text-xl font-bold text-gray-900">{selectedRole.details.salary}</p>
+                                </div>
+                                <div className="bg-green-50 p-6 rounded-2xl border border-green-100">
+                                    <h4 className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2">Growth Potential</h4>
+                                    <p className="text-xl font-bold text-gray-900">{selectedRole.details.growth}</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 className="text-lg font-bold text-gray-900 mb-4">Key Skills You'll Master</h4>
+                                <div className="flex flex-wrap gap-2">
+                                    {selectedRole.details.skills.map(skill => (
+                                        <span key={skill} className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium border border-gray-200">
+                                            {skill}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 className="text-lg font-bold text-gray-900 mb-4">A Day in the Life</h4>
+                                <p className="text-gray-600 leading-relaxed">
+                                    {selectedRole.details.dayInLife}
+                                </p>
+                            </div>
+
+                            <div className="pt-6 border-t border-gray-100">
+                                <a href="/apply" onClick={() => setSelectedRole(null)} className="w-full flex items-center justify-center gap-2 bg-black text-white font-bold h-14 rounded-xl hover:bg-gray-800 transition-all">
+                                    Start Your Application <ArrowRight size={18} />
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
+
         </section>
     );
 };
